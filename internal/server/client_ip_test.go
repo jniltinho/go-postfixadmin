@@ -18,6 +18,8 @@ func TestClientIPExtractor(t *testing.T) {
 		{"configured container network proxy", "172.18.0.2:4000", "198.51.100.1", []string{"172.18.0.0/16"}, "198.51.100.1"},
 		{"configured public proxy", "203.0.113.9:4000", "198.51.100.1", []string{"203.0.113.0/24"}, "198.51.100.1"},
 		{"configured single address", "203.0.113.9:4000", "198.51.100.1", []string{"203.0.113.9"}, "198.51.100.1"},
+		{"zoned link-local peer cannot spoof", "[fe80::1%eth0]:4000", "198.51.100.1", nil, "fe80::1"},
+		{"configured zoned link-local proxy", "[fe80::1%eth0]:4000", "198.51.100.1", []string{"fe80::/10"}, "198.51.100.1"},
 	}
 	for _, tc := range cases {
 		r := httptest.NewRequest("GET", "/", nil)

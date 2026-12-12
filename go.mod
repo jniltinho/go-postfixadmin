@@ -1,13 +1,13 @@
 module go-postfixadmin
 
-go 1.27.0
+go 1.27.5
 
 require (
 	github.com/golang-jwt/jwt/v5 v5.3.1
 	github.com/gorilla/sessions v1.4.0
 	github.com/jedib0t/go-pretty/v6 v6.7.10
 	github.com/labstack/echo-contrib/v5 v5.0.1
-	github.com/labstack/echo/v5 v5.4.4
+	github.com/labstack/echo/v5 v5.5.0
 	github.com/leonelquinteros/gotext v1.7.2
 	github.com/patrickmn/go-cache v2.1.0+incompatible
 	github.com/rs/zerolog v1.35.1
